@@ -41,3 +41,36 @@ left join all_products_in_order apo
 on ap.product_id = apo.product_id
 and apo.rn = 1
 
+
+--WITH all_product_ids AS (                            
+--    SELECT                                           
+--        DISTINCT PRODUCT_ID                          
+--    FROM playground.product_prices                   
+--),                                                   
+--changes_in_specific_date AS (                        
+--  SELECT                                             
+--  *,                                                 
+--  dense_rank() over(                                 
+--    partition by product_id                          
+--    order by change_date desc                        
+--  ) as rank_last                                     
+--  FROM playground.product_prices                     
+--  WHERE change_date <= '2023-08-17'                  
+--),                                                   
+--last_price_products AS (                             
+--SELECT                                               
+-- product_id,                                         
+-- new_price                                           
+--FROM changes_in_specific_date                        
+--WHERE rank_last = 1                                  
+--)                                                    
+--SELECT                                               
+--a.product_id,                                        
+--case                                                 
+--    when l.new_price is not NULL then l.new_price    
+--    else 10                                          
+--end as price                                         
+--FROM all_product_ids a                               
+--left join last_price_products l                      
+--on a.product_id = l.product_id                       
+--order by a.product_id asc                            
